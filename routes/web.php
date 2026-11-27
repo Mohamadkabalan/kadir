@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,10 +18,11 @@ Route::get('/', function () {
     return view('home.index');
 });
 
-Route::get('locale/{locale}',function($locale){
-    Session::put('locale',$locale);
+Route::get('locale/{locale}', function ($locale) {
+    Session::put('locale', $locale);
     return redirect()->back();
-})->name('switchLan');  //add name to router
+})->where('locale', implode('|', config('app.supported_locales')))
+    ->name('switchLan');
 
 
 Route::group(['prefix' => 'admin'], function () {
@@ -55,27 +57,13 @@ Route::get('/blog-details/{id}', 'App\Http\Controllers\BlogsController@blogDetai
 
 
 Route::post('/newsletter/create', 'App\Http\Controllers\NewsLetterController@store')
-    ->name('contact.store');
+    ->middleware('throttle:10,1')
+    ->name('newsletter.store');
 
 Route::get('/contact-us', function () {
     return view('contact-us.index');
 });
 
 Route::post('/contact/create', 'App\Http\Controllers\ContactController@store')
+    ->middleware('throttle:10,1')
     ->name('contact.store');
-
-Route::get('/clear-cache', function() {
-    $output = [];
-    \Artisan::call('cache:clear', $output);
-    dd($output);
-});
-Route::get('/storage-link', function() {
-    $output = [];
-    \Artisan::call('storage:link', $output);
-    dd($output);
-});
-Route::get('/migrate', function() {
-    $output = [];
-    \Artisan::call('migrate', $output);
-    dd($output);
-});

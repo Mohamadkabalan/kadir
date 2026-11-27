@@ -12,12 +12,12 @@
                     <li>
                         <i class="flaticon-phone-call"></i>
                         {{ __('translation.call-us') }}
-                         <a href="tel:882563789966">{{ __('translation.phone-number') }}</a>
+                         <a href="tel:+41448292412">{{ __('translation.phone-number') }}</a>
                     </li>
 
                     <li>
                         <i class="flaticon-envelope"></i>
-                        {{ __('translation.email') }}: <a href="mailto:hello@mediva.com">{{ __('translation.email-address') }}</a>
+                        {{ __('translation.email') }}: <a href="mailto:{{ __('translation.email-address') }}">{{ __('translation.email-address') }}</a>
                     </li>
                 </ul>
             </div>
@@ -41,7 +41,7 @@
 
                     <li>
                         <div class="languages-list">
-                            <select id="s1">
+                            <select id="s1" aria-label="Sprache / اللغة">
                                 <option @if($lang == 'de') selected @endif value="de">Deutsch</option>
                                 <option @if($lang == 'ar') selected @endif value="ar">العربيّة</option>
                             </select>

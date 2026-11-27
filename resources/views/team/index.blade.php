@@ -33,8 +33,7 @@
         </div>
     </div>
 
-    @php $teams = \App\Team::all();  @endphp
-    @if($teams)
+    @if($teams->isNotEmpty())
         <!-- Start Doctor Area -->
         <section class="team-area pt-100 pb-100">
             <div class="container">
@@ -49,7 +48,7 @@
                         <div class="col-lg-4 col-md-6">
                             <div class="single-doctor">
                                <div class="doctor-image">
-                                    <img src="{{ 'storage/'.str_replace('\\', '/', $team->image) }}" alt="image">
+                                    <img src="{{ asset('storage/'.str_replace('\\', '/', $team->image)) }}" alt="image">
                                 </div>
 
                                 <div class="doctor-content">

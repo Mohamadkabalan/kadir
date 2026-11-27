@@ -82,8 +82,17 @@ return [
 
     'locale' => env('APP_Languages','de'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Supported Locales
+    |--------------------------------------------------------------------------
+    |
+    | Locales a visitor may switch to via /locale/{locale}. Each one needs a
+    | matching folder in resources/lang.
+    |
+    */
 
-
+    'supported_locales' => ['de', 'ar'],
 
     /*
     |--------------------------------------------------------------------------

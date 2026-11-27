@@ -1,12 +1,13 @@
 @php $about = \App\About::first();  @endphp
+@if($about)
 <!-- Start About Area -->
 <section class="about-area pb-100">
     <div class="container-fluid">
         <div class="row align-items-center">
             <div class="col-lg-6">
                 <div class="about-image">
-                    <img src="{{ 'storage/'.str_replace('\\', '/', $about->image1) }}" alt="image">
-{{--                    <img src="{{ 'storage/'.str_replace('\\', '/', $about->image2) }}" alt="image">--}}
+                    <img src="{{ asset('storage/'.str_replace('\\', '/', $about->image1)) }}" alt="image">
+{{--                    <img src="{{ asset('storage/'.str_replace('\\', '/', $about->image2)) }}" alt="image">--}}
 
                     <div class="about-shape">
                         <div class="shape-1">
@@ -65,3 +66,4 @@
     </div>
 </section>
 <!-- End About Area -->
+@endif

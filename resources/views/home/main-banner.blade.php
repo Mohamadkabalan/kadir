@@ -1,9 +1,9 @@
 @php $banners = \App\Banner::all();  @endphp
-@if($banners)
+@if($banners->isNotEmpty())
 <!-- Start Main Banner Area -->
 @foreach($banners as $key => $banner)
 <div class="main-banner">
-    <div class="main-banner-item"  style="background: url({{ 'storage/'.str_replace('\\', '/', $banner->image) }})" >
+    <div class="main-banner-item"  style="background: url({{ asset('storage/'.str_replace('\\', '/', $banner->image)) }})" >
         <div class="d-table">
             <div class="d-table-cell">
                 <div class="container">

@@ -1,5 +1,5 @@
 @php $testimonials = \App\Testimonial::all();  @endphp
-@if($testimonials)
+@if($testimonials->isNotEmpty())
 <!-- Start Client Area -->
 <section class="client-area">
     <div class="container">
@@ -16,7 +16,7 @@
                             <p>@if($lang=='de') {{$testimonial->text_de}} @else {{$testimonial->text_ar}} @endif</p>
 
                             <div class="client-info">
-                                <img src="{{ 'storage/'.str_replace('\\', '/', $testimonial->image) }}" alt="image">
+                                <img src="{{ asset('storage/'.str_replace('\\', '/', $testimonial->image)) }}" alt="image">
                                 <h3>@if($lang=='de') {{$testimonial->title_de}} @else {{$testimonial->title_ar}} @endif</h3>
 
                             </div>

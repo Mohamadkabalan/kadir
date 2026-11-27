@@ -10,7 +10,7 @@
                 <h3>
                     @if($lang=='de') {{$row->title_de}} @else {{$row->title_ar}}  @endif
                 </h3>
-                <p>@if($lang=='de') {{  substr($row->text_de, 0, 100) }} @else  {{ substr($row->text_ar, 0, 100) }}   @endif</p>
+                <p>@if($lang=='de') {{  mb_substr($row->text_de, 0, 100) }} @else  {{ mb_substr($row->text_ar, 0, 100) }}   @endif</p>
             </div>
         </div>
     </div>

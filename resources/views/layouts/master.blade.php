@@ -48,17 +48,14 @@
         @endif
         </title>
 
-        <link rel="alternate" hreflang="en" href="https://arztpraxiskadir.ch/">
-        <link rel="alternate" hreflang="ar" href="https://arztpraxiskadir.ch/">
-        <link rel="canonical" href="https://arztpraxiskadir.ch/">
-        <meta property="og:locale" content="en_US">
+        <link rel="canonical" href="{{ url()->current() }}">
+        <meta property="og:locale" content="{{ $lang == 'ar' ? 'ar_AR' : 'de_CH' }}">
         <meta property="og:type" content="website">
-        <meta property="og:title" content="Home - arztpraxiskadir">
+        <meta property="og:title" content="{!! trim($__env->yieldContent('page_title', 'Home')) !!} - arztpraxiskadir">
         <meta property="og:description" content="Facharzt für Kinder und Jugendliche – Praktischer Arzt für Allgemeinmedizin-Dr.med Omar Kadir">
-        <meta property="og:url" content="https://arztpraxiskadir.ch/">
+        <meta property="og:url" content="{{ url()->current() }}">
         <meta property="og:site_name" content="arztpraxiskadir">
-        <meta property="article:modified_time" content="2021-10-21T09:37:54+00:00">
-        <meta property="og:image" content="https://www.arztpraxiskadir.ch/images/arztpraxiskadir.png">
+        <meta property="og:image" content="{{ asset('img/logo.png') }}">
 
         @yield('head')
 
@@ -71,21 +68,25 @@
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="{{ asset('img/favicon.png')  }}">
 
+        @if($gtmId = config('services.google_tag_manager.id'))
         <!-- Google Tag Manager -->
         <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
                     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-T587L86');</script>
+            })(window,document,'script','dataLayer',@json($gtmId));</script>
         <!-- End Google Tag Manager -->
+        @endif
 
     </head>
 
 <body>
+@if($gtmId = config('services.google_tag_manager.id'))
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T587L86"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtmId }}"
                   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+@endif
     <!-- Start Preloader Area -->
     <div class="preloader">
         <div class="spinner"></div>
@@ -106,7 +107,7 @@
             <div class="copyright-area-content">
                 <p>
                     Copyright © 2022 arztpraxiskadir. All Rights Reserved by
-                    <a href="https://itvision.me/" target="_blank">
+                    <a href="https://itvision.me/" target="_blank" rel="noopener noreferrer">
                         itvision
                     </a>
                 </p>

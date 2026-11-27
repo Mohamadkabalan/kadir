@@ -23,7 +23,7 @@ class ServicesController extends Controller
         }
     }
     function serviceDetails($id){
-        $service =\App\Service::find($id);
+        $service = \App\Service::findOrFail($id);
         return view('services.service-details', compact('service'));
     }
 }

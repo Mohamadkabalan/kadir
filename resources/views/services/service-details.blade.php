@@ -1,7 +1,6 @@
 @php
 $page="services-details";
 $lang=app()->getLocale();
-$services=\App\Service::paginate(6);
 @endphp
 @extends('layouts.master')
 

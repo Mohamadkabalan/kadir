@@ -61,7 +61,7 @@
                         <div class="option-item">
                                     <span class="hotline">
                                         {{ __('translation.hotline') }}:
-                                        <a href="tel:882563789966">{{ __('translation.phone-number') }}</a>
+                                        <a href="tel:+41448292412">{{ __('translation.phone-number') }}</a>
                                     </span>
                         </div>
                     </div>
@@ -86,7 +86,7 @@
                         <div class="option-item">
                                     <span class="hotline">
                                         {{ __('translation.hotline') }}:
-                                        <a href="tel:882563789966">{{ __('translation.phone-number') }}</a>
+                                        <a href="tel:+41448292412">{{ __('translation.phone-number') }}</a>
                                     </span>
                         </div>
                     </div>

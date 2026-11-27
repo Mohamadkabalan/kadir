@@ -5,7 +5,7 @@
 @extends('layouts.master')
 
 @section('page_title')
-    Blog - <?php echo $blog->title_en;  ?>
+    Blog - {{ $lang == 'de' ? $blog->title_de : $blog->title_ar }}
 @endsection
 
 @section('head')
@@ -32,9 +32,9 @@
                                     </div>
                             </div>
                         @endif
-                        <h2>@if($lang=='de') {{ $blog->title_en }} @else {{ $blog->title_ar }} @endif</h2>
+                        <h2>@if($lang=='de') {{ $blog->title_de }} @else {{ $blog->title_ar }} @endif</h2>
                         <div>
-                            @if($lang=='de') {{ $blog->text_en }} @else {{ $blog->text_ar }} @endif
+                            @if($lang=='de') {{ $blog->text_de }} @else {{ $blog->text_ar }} @endif
                         </div>
 
                     </div>

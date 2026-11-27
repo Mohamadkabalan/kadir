@@ -10,7 +10,7 @@
 
                     <ul class="quick-links">
                         <li>
-                            <a href="/home">{{ __('translation.home')  }}</a>
+                            <a href="/">{{ __('translation.home')  }}</a>
                         </li>
                         <li>
                             <a href="/about">{{ __('translation.about')  }}</a>
@@ -55,18 +55,18 @@
                         <li>
                             <i class='bx bxs-phone'></i>
                             <span>{{ __('translation.phone') }}</span>
-                            <p><a href="tel:882569756">{{ __('translation.phone-number') }}</a></p>
-                            <p><a href="tel:0798385376">{{ __('translation.phone-number2') }}</a></p>
+                            <p><a href="tel:+41448292412">{{ __('translation.phone-number') }}</a></p>
+                            <p><a href="tel:+41798385376">{{ __('translation.phone-number2') }}</a></p>
                         </li>
                         <li>
                             <i class='bx bx-envelope'></i>
                             <span>{{ __('translation.email1') }}</span>
-                            <a href="mailto:hello@mediva.com">{{ __('translation.email-address1') }}</a>
+                            <a href="mailto:{{ __('translation.email-address1') }}">{{ __('translation.email-address1') }}</a>
                         </li>
                         <li>
                             <i class='bx bx-envelope'></i>
                             <span>{{ __('translation.email2') }}</span>
-                            <a href="mailto:hello@mediva.com">{{ __('translation.email-address2') }}</a>
+                            <a href="mailto:{{ __('translation.email-address2') }}">{{ __('translation.email-address2') }}</a>
                         </li>
                         <li>
                             <i class='bx bx-map'></i>

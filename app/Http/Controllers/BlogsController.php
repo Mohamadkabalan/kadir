@@ -23,7 +23,7 @@ class BlogsController extends Controller
         }
     }
     function blogDetails($id){
-        $blog =\App\Blog::find($id);
+        $blog = \App\Blog::findOrFail($id);
         return view('blogs.blog-details', compact('blog'));
     }
 }

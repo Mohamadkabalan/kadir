@@ -70,8 +70,8 @@
                         </div>
 
                         <h3>{{__('translation.phone')}}</h3>
-                        <p><a href="tel:0041044 8292412">{{__('translation.phone-number')}}</a></p>
-                        <p><a href="tel:0041798385376">{{__('translation.phone-number2')}}</a></p>
+                        <p><a href="tel:+41448292412">{{__('translation.phone-number')}}</a></p>
+                        <p><a href="tel:+41798385376">{{__('translation.phone-number2')}}</a></p>
                     </div>
                 </div>
             </div>
@@ -172,8 +172,11 @@
                     success: function (data) {
                         if(data.status==200){
                             $('#contactForm')[0].reset();
-                            $('#msgSubmit').html(data.message);
                         }
+                        $('#msgSubmit').text(data.message);
+                    },
+                    error: function () {
+                        $('#msgSubmit').text(@json(__('translation.form-error')));
                     }
                 });
             });

@@ -1,5 +1,5 @@
 @php $teams = \App\Team::all();  @endphp
-@if($teams)
+@if($teams->isNotEmpty())
 <!-- Start Doctor Area -->
 <section class="doctor-area bg-shape pt-100 pb-70">
     <div class="container">
@@ -17,7 +17,7 @@
             <div class="col-lg-4 col-md-6">
                 <div class="single-doctor">
                     <div class="doctor-image">
-                        <a href="javascript:;"><img src="{{ 'storage/'.str_replace('\\', '/', $team->image) }}" alt="image"></a>
+                        <a href="javascript:;"><img src="{{ asset('storage/'.str_replace('\\', '/', $team->image)) }}" alt="image"></a>
                     </div>
 
                     <div class="doctor-content">

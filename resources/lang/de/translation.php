@@ -96,5 +96,6 @@ return [
     "contact"=>"Kontakt",
     "gallery"=> "Gallerie",
     "subscribe-now"=>"Abonnieren Sie Jetzt",
-    "enter-your-email" => "Email eingeben"
+    "enter-your-email" => "Email eingeben",
+    "form-error" => "Bitte überprüfen Sie Ihre Angaben und versuchen Sie es erneut.",
 ];

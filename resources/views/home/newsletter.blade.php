@@ -36,9 +36,12 @@
                     data : $('#newsletter-form').serialize(),
                     success: function (data) {
                         if(data.status==200){
-                            $('#newsletter-message').html(data.message);
                             $('#newsletter-form')[0].reset();
                         }
+                        $('#validator-newsletter').text(data.message);
+                    },
+                    error: function () {
+                        $('#validator-newsletter').text(@json(__('translation.form-error')));
                     }
                 });
             });

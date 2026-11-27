@@ -1,5 +1,5 @@
 @php $blogs = \App\Blog::all();  @endphp
-@if($blogs)
+@if($blogs->isNotEmpty())
 <!-- Start Blog Area -->
 <section class="blog-area pt-100 pb-70">
     <div class="container">
@@ -14,7 +14,7 @@
             <div class="col-lg-4 col-md-6">
                 <div class="single-blog">
                     <div class="blog-image">
-                        <a href="/blog-details/{{$blog->id}}"><img src="{{ 'storage/'.str_replace('\\', '/', $blog->image) }}" alt="image"></a>
+                        <a href="/blog-details/{{$blog->id}}"><img src="{{ asset('storage/'.str_replace('\\', '/', $blog->image)) }}" alt="image"></a>
                         {{--<span>{{ explode(' ',$blog->created_at)[0]}}</span>--}}
                     </div>
                     <div class="blog-content">
